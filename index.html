@@ -1,0 +1,142 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cool Company</title>
+    <link rel="stylesheet" href="css/main.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet">
+</head>
+<body>
+    <section class="hero">
+        <div class="container">
+            <div>
+                <img class="animate__animated animate__slideInDown" src="img/logo.png" alt="logo">
+            </div>
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>
+                        С помощью нас <br>
+                        вы можете создать то, о чем <br>
+                        <span class="hero-span"> желаете!</span>
+                    </h1>
+                    <p class="hero-description">
+                        Наши возможности + опыт позволят Вам достичь <br>
+                        огрмного успеха. Мы верим в вас! И знаем это на <br>
+                        все 100%. Вас не остановить!
+                    </p>    
+                    <button class="cta-button">Узнать больше...</button>
+                </div>
+                <div class="hero-image animate__animated animate__tada">
+                    <img src="img/header-img.png" alt="tel">
+                </div>    
+            </div>
+        </div>
+
+    </section>
+    <section class="pictures">
+        <div class="container">
+            <h2 class="title-pictures">
+                Что Вам необходимо?
+            </h2>
+            <div class="grid">
+                <div class="grid-item">
+                    <img src="img/f3.png" alt="">
+                    <h3>Первый блок</h3>
+                    <p class="pictures-text">Lorem,ipsum dolor sit amet consectetuer<br>adipiscing elit</p>                   
+                </div>
+                <div class="grid-item">
+                    <img src="img/f4.png" alt="">
+                    <h3>Второй блок</h3>
+                    <p class="pictures-text">Lorem,ipsum dolor sit amet consectetuer<br>adipiscing elit?</p>                   
+                </div>
+                <div class="grid-item">
+                    <img src="img/f5.png" alt="">
+                    <h3>Третий блок</h3>
+                    <p class="pictures-text">Lorem,ipsum dolor sit amet consectetuer<br>adipiscing elit!</p>                   
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="registration_form">
+        <div class="container">
+            <h2 class="title-user">Форма регистрации</h2>
+            <form id="registrationForm" action="#" method="post" enctype="multipart/form-data">
+                <div class="input-field"> 
+                    <label for="username" class="label">Имя пользователя:</label>
+                    <input class="pole" type="text" id="username" name="username">
+                    <label for="email" class="label">Электронная почта:</label>
+                    <input class="pole" type="email" id="email" name="email">
+                    <label for="password" class="label">Пароль:</label>
+                    <input class="pole" type="password" id="password" name="password">
+                    <label for="gender" class="label">Пол:</label>
+                    <select class="pole" id="gender" name="gender">
+                        <option value="">Выберите пол</option>
+                        <option value="male">Мужской</option>
+                        <option value="female">Женский</option>
+                    </select>
+                    <label class="label">
+                        <input type="checkbox" name="terms" id="terms"> Я согласен с условиями использования
+                    </label>
+                    <button class="but-form-registration" type="submit">Зарегистрироваться</button>
+                </div>
+            </form>            
+    </section>
+
+    <script>
+        document.getElementById('registrationForm').addEventListener('submit', function(event) {
+        event.preventDefault(); 
+        const username = document.getElementById('username').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value.trim();
+        const gender = document.getElementById('gender').value;
+        const terms = document.getElementById('terms').checked;
+
+        if (!username || !email || !password || !gender || !terms) {
+            alert('Пожалуйста, заполните все поля и согласитесь с условиями использования.');
+            return;}
+        alert(`Форма успешно отправлена!`);});
+    </script>
+
+    <script>
+        document.querySelector('.but-form-registration').addEventListener('click', function() {    
+        this.style.backgroundColor = '#28a745'; 
+        this.style.color = 'white'; });
+    </script>
+  
+    <section class="user-fields">
+        <div class="container">
+            <h2 class="title-user">
+                Форма заказа обратного звонка
+            </h2>
+            <form  action="#" method="post" enctype="multipart/form-data">
+                <div class="input-field">                  
+                        <input type="text" class="input-item" name="name" placeholder="   Имя" required minlength="2" maxlength="30" pattern="[A-Za-zА-Яа-яЁё\s]+" title="Пожалуйста, введите ваше имя (от 2 до 30 символов)."> <br>
+                        <input type="email" class="input-item" name="mail"  placeholder="   Введите свой E-mail" required autocomplete="email" title="Пожалуйста, введите корректный адрес электронной почты."> <br>
+                        <input type="tel" class="input-item" name="tel" placeholder="   Телефон"required pattern="[0-9]{10,15}" title="Введите номер телефона (10-15 цифр)."><br>
+                        <input type="text" class="input-item" name="tema" placeholder="   Какая тема Вас интересует?"required minlength="5" maxlength="200" title="Укажите интересующую вас тему (от 5 до 200 символов)."> 
+                        <button class="but-form" type="submit">Отправить форму</button>   
+                </div>
+        </form>
+        </div>
+    </section>
+    <section class="footer">
+        <div class="container">
+            <p class="text-footer" id="footerText">
+                &copy Все на этом сайте защищено
+            </p>
+        </div>
+    </section>
+    <script>
+        const footerText = document.getElementById('footerText');
+        footerText.addEventListener('click', function() {
+        footerText.style.color = 'red';
+        footerText.style.position = 'relative';
+        footerText.style.left = '150px'; }); 
+    </script>
+    
+</body>
+</html>
